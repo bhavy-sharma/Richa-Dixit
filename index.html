@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Confidence Activation - Spiritual Wellness Workshop</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600;700&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { 
+      background: #1a0a2e; 
+      color: #f5e6d3; 
+      font-family: 'Raleway', sans-serif;
+    }
+
+    /* --- COLORS & VARIABLES --- */
+    :root {
+      --purple-dark: #2d1b4e;
+      --purple-primary: #6b3fa0;
+      --purple-light: #9d6bc7;
+      --gold: #d4af37;
+      --gold-light: #f4d03f;
+      --text-light: #e8d5b7;
+      --text-dark: #f5e6d3;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 8%; 
+      background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 100%);
+      box-shadow: 0 2px 15px rgba(212, 175, 55, 0.15);
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .logo { 
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem; font-weight: bold; 
+      color: var(--gold);
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+    nav ul { display: flex; list-style: none; gap: 30px; }
+    nav ul li a { 
+      text-decoration: none; 
+      color: var(--text-light); 
+      font-weight: 500; 
+      transition: 0.3s;
+    }
+    nav ul li a:hover { 
+      color: var(--gold);
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 80px 8%; gap: 50px; flex-wrap: wrap;
+      background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 50%, #1a0a2e 100%);
+      color: var(--text-dark); 
+      min-height: 85vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(107, 63, 160, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { flex: 1; min-width: 300px; position: relative; z-index: 1; }
+    .hero-text h1 { 
+      font-family: 'Cinzel', serif;
+      font-size: 3rem; margin-bottom: 20px; line-height: 1.2; 
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    }
+    .hero-text h1 span { 
+      color: var(--purple-light);
+      display: block; font-size: 1.8rem; margin-top: 10px;
+    }
+    .hero-text .subtitle { font-size: 1.3rem; color: var(--text-light); margin-bottom: 15px; font-weight: 500; }
+    .hero-text .workshop-info { font-size: 1rem; color: var(--purple-light); margin-bottom: 25px; font-style: italic; }
+    .hero-text p { font-size: 1.1rem; margin-bottom: 25px; color: var(--text-light); line-height: 1.6; }
+    .hero-text .btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #1a0a2e; padding: 14px 35px; border: none; border-radius: 30px; 
+      font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 1rem;
+      font-family: 'Cinzel', serif;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+    .hero-text .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(212, 175, 55, 0.6); }
+    
+    .hero-img { flex: 1; min-width: 300px; text-align: center; position: relative; z-index: 1; }
+    .hero-img img { 
+      max-width: 100%; border-radius: 20px; 
+      box-shadow: 0 20px 50px rgba(107, 63, 160, 0.5); 
+      border: 3px solid var(--gold);
+    }
+
+    /* COMBINED SECTION 2: FEATURES + FORM */
+    .section-two {
+      background: linear-gradient(135deg, #2d1b4e 0%, #1a0a2e 100%);
+      padding: 80px 8%; position: relative;
+    }
+    .section-two::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(107, 63, 160, 0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .section-two-header { text-align: center; margin-bottom: 50px; position: relative; z-index: 1; }
+    .section-two-header h2 {
+      font-family: 'Cinzel', serif; font-size: 2.2rem; color: var(--gold); margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+    .section-two-header p { color: var(--text-light); font-size: 1.05rem; }
+
+    .section-two-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start;
+      max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+    }
+
+    .features-col h3 { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 25px; }
+    .feature-item {
+      display: flex; gap: 15px; background: rgba(45, 27, 78, 0.6); padding: 20px;
+      border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); transition: 0.3s;
+    }
+    .feature-item:hover { transform: translateX(5px); border-color: var(--gold); box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2); }
+    .feature-item .icon { font-size: 1.8rem; min-width: 40px; text-align: center; }
+    .feature-item h4 { margin-bottom: 5px; color: var(--gold-light); font-weight: 600; }
+    .feature-item p { color: var(--text-light); font-size: 0.9rem; line-height: 1.5; }
+
+    .form-col {
+      background: rgba(45, 27, 78, 0.8); padding: 35px; border-radius: 15px; 
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); border: 2px solid rgba(212, 175, 55, 0.3);
+    }
+    .form-col h3 { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 5px; text-align: center; }
+    .form-col .form-sub { text-align: center; color: var(--text-light); font-size: 0.9rem; margin-bottom: 25px; }
+    .query-form input {
+      width: 100%; padding: 14px 18px; margin-bottom: 18px;
+      border: 1.5px solid rgba(212, 175, 55, 0.3); border-radius: 8px; font-size: 1rem;
+      background: rgba(26, 10, 46, 0.6); color: var(--text-dark); transition: 0.3s;
+      font-family: 'Raleway', sans-serif;
+    }
+    .query-form input::placeholder { color: rgba(232, 213, 183, 0.6); }
+    .query-form input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2); background: rgba(26, 10, 46, 0.8); }
+    .query-form button {
+      width: 100%; padding: 14px; background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #1a0a2e; border: none; border-radius: 8px; font-size: 1.05rem;
+      font-weight: bold; cursor: pointer; transition: 0.3s; font-family: 'Cinzel', serif;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+    .query-form button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(212, 175, 55, 0.6); }
+
+    /* --- NEW FAQ SECTION --- */
+    .faq-section {
+      background: #120621; /* Slightly darker to distinguish */
+      padding: 80px 8%;
+      position: relative;
+    }
+    .faq-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .faq-header { text-align: center; margin-bottom: 50px; position: relative; z-index: 1; }
+    .faq-header h2 {
+      font-family: 'Cinzel', serif; font-size: 2.2rem; color: var(--gold); margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+    .faq-header p { color: var(--text-light); font-size: 1.05rem; }
+
+    .faq-container {
+      max-width: 800px; margin: 0 auto; position: relative; z-index: 1;
+    }
+    .faq-item {
+      background: rgba(45, 27, 78, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 12px;
+      margin-bottom: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .faq-item:hover { border-color: rgba(212, 175, 55, 0.4); }
+    .faq-item.active {
+      border-color: var(--gold);
+      background: rgba(45, 27, 78, 0.7);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+    .faq-question {
+      padding: 20px 25px;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .faq-question:hover { color: #fff; }
+    .faq-icon {
+      font-size: 1.5rem;
+      color: var(--gold);
+      transition: transform 0.3s ease;
+      font-weight: bold;
+    }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 25px;
+    }
+    .faq-item.active .faq-answer {
+      padding: 0 25px 20px 25px;
+    }
+    .faq-answer p {
+      color: var(--text-light);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 25px; background: #1a0a2e; 
+      color: var(--text-light); font-size: 0.9rem; border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    footer span { color: var(--gold); font-weight: bold; font-family: 'Cinzel', serif; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .section-two-grid { grid-template-columns: 1fr; }
+      .hero { flex-direction: column; text-align: center; padding: 50px 6%; }
+      .hero-text h1 { font-size: 2.2rem; }
+      .hero-text h1 span { font-size: 1.4rem; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">✦ Confidence Activation </div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#join">Workshop</a></li>
+      <li><a href="#faq">FAQs</a></li>
+      <li><a href="#join">Register</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>
+        CONFIDENCE ACTIVATION
+        <span>From Self-Doubt to Self-Belief & Goal Achievement</span>
+      </h1>
+      <p class="subtitle">2-Day Interactive Spiritual Wellness & Goal-Setting Workshop</p>
+      <p class="workshop-info">2 Hours Per Day | Ages 18+</p>
+      <p>Transform your mindset, unlock your potential, and achieve your goals through powerful spiritual practices, meditation, and proven confidence-building techniques.</p>
+      <button class="btn" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">Reserve Your Spot ✦</button>
+    </div>
+    <div class="hero-img">
+      <!-- Replaced with a more mystical/meditation vibe image -->
+      <img src="richa_mam.png" alt="Spiritual Meditation"/>
+    </div>
+  </section>
+
+  <!-- COMBINED SECTION 2: FEATURES + FORM -->
+  <section class="section-two" id="join">
+    <div class="section-two-header">
+      <h2>What You Will Experience</h2>
+      <p>A transformative journey combining spiritual wisdom with practical goal achievement</p>
+    </div>
+
+    <div class="section-two-grid">
+      <!-- LEFT: FEATURES -->
+      <div class="features-col">
+        <h3>Workshop Highlights</h3>
+        
+        <div class="feature-item">
+          <div class="icon">🌱</div>
+          <div><h4>Goal Clarity</h4><p>Discover your true purpose and set meaningful, achievable goals aligned with your highest self.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="icon"></div>
+          <div><h4>Confidence Activation</h4><p>Unlock your inner power and build unshakeable self-belief through proven techniques.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="icon">💎</div>
+          <div><h4>Crystal & Chakra Practices</h4><p>Harness the energy of crystals and balance your chakras for spiritual alignment.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="icon">🧘</div>
+          <div><h4>Guided Meditation</h4><p>Experience deep meditation sessions to calm the mind and connect with your inner wisdom.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="icon">🎯</div>
+          <div><h4>Goal Achievement Techniques</h4><p>Learn powerful manifestation and visualization methods to bring your dreams to life.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="icon">🗣️</div>
+          <div><h4>Communication & Assertiveness</h4><p>Develop confident communication skills and learn to express yourself with clarity.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="icon">💫</div>
+          <div><h4>Limiting Belief Transformation</h4><p>Release old patterns and beliefs that hold you back from your full potential.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="icon"></div>
+          <div><h4>Confidence Ladder</h4><p>Build your confidence step-by-step with a structured, progressive approach.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="icon">❤️</div>
+          <div><h4>Self-Love & Emotional Resilience</h4><p>Cultivate deep self-compassion and develop emotional strength to overcome challenges.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="icon"></div>
+          <div><h4>21-Day Action Plan</h4><p>Receive a personalized action plan to continue your transformation journey after the workshop.</p></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: QUERY FORM -->
+      <div class="form-col">
+        <h3>Register for the Workshop</h3>
+        <p class="form-sub">Limited spots available - Secure your place now</p>
+        <form class="query-form" id="queryForm">
+          <input type="text" id="name" placeholder="Your Full Name" required />
+          <input type="tel" id="phone" placeholder="Phone Number (10 digits)" pattern="[0-9]{10}" required />
+          <input type="email" id="email" placeholder="Email ID" required />
+          <button type="submit">Pay ₹999 & Reserve Your Spot</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW FAQ SECTION -->
+  <section class="faq-section" id="faq">
+    <div class="faq-header">
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know before beginning your journey</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">Who is this workshop for? <span class="faq-icon">+</span></div>
+        <div class="faq-answer"><p>This workshop is designed for anyone aged 18+ who wants to overcome self-doubt, build unshakeable confidence, and achieve their life goals. Whether you are a student, a working professional, or someone looking for spiritual growth, this is for you.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Do I need prior meditation or spiritual experience? <span class="faq-icon">+</span></div>
+        <div class="faq-answer"><p>Not at all! The workshop is completely beginner-friendly. We guide you through every step of the meditation, chakra, and crystal practices. All you need is an open mind and a willingness to grow.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Is the workshop live or pre-recorded? <span class="faq-icon">+</span></div>
+        <div class="faq-answer"><p>It is a 100% Live Interactive Session conducted over Zoom. You will have the opportunity to ask questions, participate in live exercises, and connect directly with the mentor and other participants.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What if I miss one of the live sessions? <span class="faq-icon">+</span></div>
+        <div class="faq-answer"><p>Don't worry! All live sessions will be recorded and shared with you. You will get lifetime access to the recordings, so you can watch them at your own pace and revisit them whenever you need.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What is the exact schedule and timing? <span class="faq-icon">+</span></div>
+        <div class="faq-answer"><p>The workshop runs for 2 days, 2 hours per day. The exact dates and timings will be shared with you in the WhatsApp group immediately after your registration is confirmed.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What is the refund policy? <span class="faq-icon">+</span></div>
+        <div class="faq-answer"><p>Due to the exclusive and limited nature of this workshop, fees are non-refundable once paid. However, if you cannot attend, you can transfer your seat to a friend or family member by informing us 24 hours in advance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 <span>Confidence Activation</span>. All rights reserved. ✦</footer>
+
+  <!-- Razorpay Checkout Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <script>
+    // --- FAQ ACCORDION LOGIC ---
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const faqItem = button.parentElement;
+        const isActive = faqItem.classList.contains('active');
+        
+        // Close all other FAQs
+        document.querySelectorAll('.faq-item').forEach(item => {
+          item.classList.remove('active');
+          item.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        // Open the clicked FAQ if it wasn't already active
+        if (!isActive) {
+          faqItem.classList.add('active');
+          const answer = faqItem.querySelector('.faq-answer');
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      });
+    });
+
+    // --- RAZORPAY FORM LOGIC ---
+    const form = document.getElementById('queryForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name  = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      if (!name || !phone || !email) {
+        alert('Please fill all the fields correctly.');
+        return;
+      }
+
+      // ⚠️ Replace with your Razorpay Test Key ID
+      const RAZORPAY_KEY = "rzp_test_XXXXXXXXXXXXXXXX";
+
+      const options = {
+        key: RAZORPAY_KEY,
+        amount: 999 * 100, 
+        currency: "INR",
+        name: "Confidence Activation Workshop",
+        description: "2-Day Spiritual Wellness & Goal-Setting Workshop",
+        handler: function (response) {
+          const params = new URLSearchParams({
+            id: response.razorpay_payment_id,
+            name: name,
+            email: email
+          });
+          window.location.href = "success.html?" + params.toString();
+        },
+        prefill: { name: name, email: email, contact: phone },
+        theme: { color: "#d4af37" }, 
+        modal: { ondismiss: function () { console.log("Payment closed"); } }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    });
+  </script>
+</body>
+</html>
